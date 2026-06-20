@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopMart - E-Commerce Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">ShopMart</div>
+
+        <div class="search-box">
+            <input type="text" id="search" placeholder="Search products...">
+        </div>
+
+        <div class="cart">
+        🛒 Items: <span id="cartCount">0</span>
+         <br>
+         Total: ₹<span id="totalAmount">0</span>
+        </div>
+
+        <button class="checkout" onclick="checkout()">
+            Place Order
+        </button>
+
+    </header>
+
+    <section class="banner">
+        <h1>Big Sale Up To 70% OFF</h1>
+        <p>Clothes, Toys, Electronics & More</p>
+    </section>
+
+    <section class="categories">
+        <button onclick="filterProducts('all')">All</button>
+        <button onclick="filterProducts('clothes')">Clothes</button>
+        <button onclick="filterProducts('toys')">Toys</button>
+        <button onclick="filterProducts('electronics')">Electronics</button>
+    </section>
+
+    <section class="products" id="product-container">
+
+        <div class="product clothes">
+            <img src="https://thumbor.forbes.com/thumbor/fit-in/1200x0/filters:format(jpg)/https://specials-images.forbesimg.com/imageserve/5e8f8e08bf44c9000631c5b0/0x0.jpg"alt=""width="150" height="150">
+            <h3>Men's T-Shirt</h3>
+            <p>₹499</p>
+           <button onclick="addToCart(499)">Add to Cart</button>
+        </div>
+
+        <div class="product clothes">
+            <img src="https://images.cbazaar.com/images/light-pink-net-embroidery-a-line-lehenga-ghskl2103-u.jpg"alt=""width="150" height="150">
+            <h3>Women's Dress</h3>
+            <p>₹899</p>
+            <button onclick="addToCart(899)">Add to Cart</button> <!-- Women's Dress -->
+
+        </div>
+
+        <div class="product toys">
+            <img src="https://wallpapercave.com/wp/wp3190925.jpg"alt=""width="150" height="150">
+            <h3>Teddy Bear</h3>
+            <p>₹499</p>
+            <button onclick="addToCart(499)">Add to Cart</button> <!-- Teddy Bear -->
+
+        </div>
+
+        <div class="product toys">
+            <img src="https://m.media-amazon.com/images/I/81pa-dG26dL.jpg"alt=""width="150" height="150">
+            <h3>Remote Car</h3>
+            <p>₹699</p>
+            <button onclick="addToCart(699)">Add to Cart</button>
+        </div>
+
+        <div class="product electronics">
+            <img src="https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6572/6572447_sd.jpg"alt=""width="150" height="150">
+            <h3>Wireless Headphones</h3>
+            <p>₹1199</p>
+            <button onclick="addToCart(1199)">Add to Cart</button>
+        </div>
+
+        <div class="product electronics">
+            <img src="https://m.media-amazon.com/images/I/81UjoIfQ6iL._AC_.jpg"alt=""width="150" height="150">
+            <h3>Smart Watch</h3>
+            <p>₹2499</p>
+            <button onclick="addToCart(2499)">Add to Cart</button>
+        </div>
+        
+    function checkout(){
+
+if(cart.length === 0){
+alert("Your cart is empty!");
+return;
+}
+
+let orderSummary = cart.map(item =>
+`${item.name} x ${item.quantity}`
+).join("\n");
+
+alert(
+`Order Placed Successfully!\n\n${orderSummary}\n\nTotal: ₹${totalElement.textContent}`
+);
+
+cart.length = 0;
+
+updateCart();
+
+}
+
+<section class="reviews">
+    <h2>Customer Reviews</h2>
+
+    <div class="review-form">
+        <input type="text" id="customerName" placeholder="Enter Your Name">
+
+        <select id="rating">
+            <option value="⭐">1 Star</option>
+            <option value="⭐⭐">2 Stars</option>
+            <option value="⭐⭐⭐">3 Stars</option>
+            <option value="⭐⭐⭐⭐">4 Stars</option>
+            <option value="⭐⭐⭐⭐⭐" selected>5 Stars</option>
+        </select>
+
+        <textarea id="reviewText" placeholder="Write your review"></textarea>
+
+        <button onclick="addReview()">Submit Review</button>
+    </div>
+
+    <div id="reviewList"></div>
+</section>
+
+    </section>
+
+<script src="script.js"></script>
+</body>
+</html>
